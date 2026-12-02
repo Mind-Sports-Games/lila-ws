@@ -2,7 +2,7 @@ package lila.ws
 package ipc
 
 import strategygames.format.Uci
-import strategygames.{ Centis, GameFamily, MoveMetrics, Player => PlayerIndex }
+import strategygames.{ GameFamily, Player => PlayerIndex }
 import play.api.libs.json._
 
 sealed trait LilaIn {

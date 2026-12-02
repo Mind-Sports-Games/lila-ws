@@ -172,3 +172,14 @@ case class UserTv(value: User.ID) extends AnyVal with StringValue
 // NOTE: byoyomi - Shogi removed this stuff, but we definitely need it.
 case class Clock(p1: Int, p2: Int, p1Pending: Int, p2Pending: Int, p1Delay: Int, p2Delay: Int)
 case class Position(lastUci: Uci, fen: FEN, clock: Option[Clock], turnPlayerIndex: PlayerIndex)
+
+// Centiseconds, the unit lila receives move lag and move time in.
+case class Centis(centis: Int) extends AnyVal
+
+object Centis {
+  def ofMillis(i: Int) = Centis((if (i > 0) i + 5 else i - 4) / 10)
+}
+
+// The lag ("l", in milliseconds) and move time ("s", centiseconds in base 36) a client sends with a move,
+// both passed on to lila in centiseconds.
+case class MoveMetrics(clientLag: Option[Centis] = None, clientMoveTime: Option[Centis] = None)

@@ -5,7 +5,7 @@ import scala.collection.MapView
 import play.api.libs.json._
 import strategygames.format.{ FEN, Forsyth, Uci, UciCharPair }
 import strategygames.opening.{ FullOpening, FullOpeningDB }
-import strategygames.{ Game, GameLogic, MoveMetrics, Pocket, PocketData, Pos, Role, Situation }
+import strategygames.{ Game, GameLogic, Pocket, PocketData, Pos, Role, Situation }
 import strategygames.variant.Variant
 import strategygames.draughts
 import com.typesafe.scalalogging.Logger
@@ -117,7 +117,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .lift(req.pos, MoveMetrics())
+          .lift(req.pos)
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -141,7 +141,7 @@ object Chess {
           .flatMap(m => {
             Uci(req.variant, s"${m.orig}${m.dest}")
           })
-          .flatMap(u => baseGame.applyUci(u, MoveMetrics()).toOption)
+          .flatMap(u => baseGame.applyUci(u).toOption)
           .map(_._1)
           .getOrElse(baseGame)
 
@@ -163,8 +163,8 @@ object Chess {
       try {
         val game = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
         val rollResult = (req.payload \ "d" \ "dice").asOpt[List[Int]] match {
-          case Some(d) => game.diceRoll(d, MoveMetrics())
-          case None    => game.randomizeAndApplyDiceRoll(MoveMetrics())
+          case Some(d) => game.diceRoll(d)
+          case None    => game.randomizeAndApplyDiceRoll()
         }
         val result = rollResult.toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
@@ -181,7 +181,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .pass(MoveMetrics())
+          .pass()
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -197,7 +197,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .drawCounter(req.role, MoveMetrics())
+          .drawCounter(req.role)
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -213,7 +213,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .swap(MoveMetrics())
+          .swap()
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -229,7 +229,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .swap2(MoveMetrics())
+          .swap2()
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -245,7 +245,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .offer10(MoveMetrics())
+          .offer10()
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 
@@ -261,7 +261,7 @@ object Chess {
     Monitor.time(_.chessMoveTime) {
       try {
         val result = Game(req.variant.gameLogic, req.variant.some, Some(req.fen))
-          .endTurn(MoveMetrics())
+          .endTurn()
           .toOption
           .map { case (g, action) => (g, Uci(req.variant.gameLogic, action)) }
 

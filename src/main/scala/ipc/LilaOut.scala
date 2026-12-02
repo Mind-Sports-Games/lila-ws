@@ -1,7 +1,8 @@
 package lila.ws
 package ipc
 
-import strategygames.{ P1, P2, Player => PlayerIndex, Speed }
+import gamefacts.Speed
+import strategygames.{ P1, P2, Player => PlayerIndex }
 
 sealed trait LilaOut
 
