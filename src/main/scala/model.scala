@@ -183,3 +183,20 @@ object Centis {
 // The lag ("l", in milliseconds) and move time ("s", centiseconds in base 36) a client sends with a move,
 // both passed on to lila in centiseconds.
 case class MoveMetrics(clientLag: Option[Centis] = None, clientMoveTime: Option[Centis] = None)
+
+// The speed lila sends with a TV selection, by the id of lila's lila.clock.Speed. The cases are in
+// lila's order, fastest first, which is what the comparison follows.
+enum Speed(val id: Int) extends Ordered[Speed] {
+  case UltraBullet    extends Speed(0)
+  case Bullet         extends Speed(1)
+  case Blitz          extends Speed(2)
+  case Rapid          extends Speed(5)
+  case Classical      extends Speed(3)
+  case Correspondence extends Speed(4)
+
+  def compare(other: Speed) = ordinal compare other.ordinal
+}
+
+object Speed {
+  def apply(id: Int): Option[Speed] = values.find(_.id == id)
+}

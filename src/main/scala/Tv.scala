@@ -1,6 +1,5 @@
 package lila.ws
 
-import gamefacts.Speed
 import com.github.blemale.scaffeine.{ Cache, Scaffeine }
 import scala.concurrent.duration._
 
