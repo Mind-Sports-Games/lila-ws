@@ -172,3 +172,31 @@ case class UserTv(value: User.ID) extends AnyVal with StringValue
 // NOTE: byoyomi - Shogi removed this stuff, but we definitely need it.
 case class Clock(p1: Int, p2: Int, p1Pending: Int, p2Pending: Int, p1Delay: Int, p2Delay: Int)
 case class Position(lastUci: Uci, fen: FEN, clock: Option[Clock], turnPlayerIndex: PlayerIndex)
+
+// Centiseconds, the unit lila receives move lag and move time in.
+case class Centis(centis: Int) extends AnyVal
+
+object Centis {
+  def ofMillis(i: Int) = Centis((if (i > 0) i + 5 else i - 4) / 10)
+}
+
+// The lag ("l", in milliseconds) and move time ("s", centiseconds in base 36) a client sends with a move,
+// both passed on to lila in centiseconds.
+case class MoveMetrics(clientLag: Option[Centis] = None, clientMoveTime: Option[Centis] = None)
+
+// The speed lila sends with a TV selection, by the id of lila's lila.clock.Speed. The cases are in
+// lila's order, fastest first, which is what the comparison follows.
+enum Speed(val id: Int) extends Ordered[Speed] {
+  case UltraBullet    extends Speed(0)
+  case Bullet         extends Speed(1)
+  case Blitz          extends Speed(2)
+  case Rapid          extends Speed(5)
+  case Classical      extends Speed(3)
+  case Correspondence extends Speed(4)
+
+  def compare(other: Speed) = ordinal compare other.ordinal
+}
+
+object Speed {
+  def apply(id: Int): Option[Speed] = values.find(_.id == id)
+}
