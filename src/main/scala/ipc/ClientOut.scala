@@ -4,16 +4,7 @@ package ipc
 import scala.util.chaining._
 import strategygames.format.{ FEN, Uci }
 import strategygames.variant.Variant
-import strategygames.{
-  Centis,
-  GameFamily,
-  GameLogic,
-  MoveMetrics,
-  Player => PlayerIndex,
-  Pos,
-  PromotableRole,
-  Role
-}
+import strategygames.{ GameFamily, GameLogic, Player => PlayerIndex, Pos, PromotableRole, Role }
 import lila.ws.util.LilaJsObject.*
 import play.api.libs.json._
 import scala.util.{ Success, Try }
