@@ -374,7 +374,7 @@ object Chess {
           }
         },
         lifts = sit match {
-          case Situation.Backgammon(_) =>
+          case Situation.Backgammon(_) | Situation.Togyzkumalak(_) =>
             val movable = sit.playable(false)
             Some(
               if (movable) sit.lifts.map(_.pos.key).mkString
